@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Sistema Nervioso, Tegumentario y Reproductor</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Célula, tejidos, órganos y homeostasis; organización y funciones del sistema nervioso; sistema tegumentario (piel y faneras); sistema reproductor masculino y femenino y hormonas sexuales.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Funciones sensitiva, integradora y motora del sistema nervioso; SNC vs SNP, somático y autónomo; enfermedades mentales frecuentes y Alzheimer; funciones de la piel y factores de riesgo de lesiones.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Casos de pacientes con depresión, ansiedad, esquizofrenia o demencia; ACV y método F.A.S.T.; cuidados del paciente neurológico; riesgo de lesiones cutáneas, quemaduras y cuidados del cuidador principal.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Valoración neurológica básica y del estado mental; cuidados de piel y puntos de apoyo; prevención de úlceras y manejo de humedad; apoyo a pacientes con trastornos mentales, ACV y alteraciones reproductivas.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+       // ===== ACTIVIDADES: MÓDULO 10 – SISTEMA NERVIOSO, TEGUMENTARIO Y REPRODUCTOR ===
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+  sintesis: [
+    {
+      type: 'traffic',
+      badge: 'Fundamentos',
+      title: 'Célula, tejidos y sistemas',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Las células se organizan en tejidos, órganos y sistemas de órganos', color: 'green' },
+        { text: 'Todos los órganos están formados por un solo tipo de tejido', color: 'red' },
+        { text: 'La estructura está estrechamente relacionada con la función de cada órgano', color: 'green' },
+        { text: 'La homeostasis es el intento constante del cuerpo por mantener el equilibrio interno', color: 'green' }
+      ],
+      tutor: 'Recordá la relación célula–tejido–órgano–sistema y el concepto de homeostasis.',
+      explanation: 'La organización celular permite que los sistemas del cuerpo trabajen juntos para mantener la homeostasis y el funcionamiento normal.'
+    },
+    {
+      type: 'checklist',
+      badge: 'SN funciones',
+      title: 'Funciones del Sistema Nervioso',
+      instruction: 'Selecciona las funciones básicas del sistema nervioso.',
+      items: [
+        { text: 'Función sensitiva (percibir estímulos internos y externos)', correct: true },
+        { text: 'Función integradora (analizar información y decidir respuestas)', correct: true },
+        { text: 'Función motora (provocar respuesta muscular o glandular)', correct: true },
+        { text: 'Función exclusivamente hormonal', correct: false }
+      ],
+      tutor: 'Ubicá las tres funciones básicas: sensorial, integradora y motora.',
+      explanation: 'El sistema nervioso capta información, la procesa y genera respuestas para coordinar las funciones corporales.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Organización SN',
+      title: 'SNC y SNP',
+      instruction: 'Marca en verde las asociaciones correctas.',
+      items: [
+        { text: 'SNC: encéfalo y médula espinal', color: 'green' },
+        { text: 'SNP: nervios craneales, nervios raquídeos y ganglios', color: 'green' },
+        { text: 'El SNP solo lleva información motora, nunca sensitiva', color: 'red' },
+        { text: 'El SNP conecta el SNC con órganos y tejidos de todo el cuerpo', color: 'green' }
+      ],
+      tutor: 'Pensá en SNC como “centro de control” y SNP como “cables” que conectan.',
+      explanation: 'El sistema nervioso central procesa la información y el periférico la lleva desde y hacia el resto del cuerpo.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Somático vs Autónomo',
+      title: 'Somático y Autónomo',
+      instruction: 'Selecciona las características correctas.',
+      items: [
+        { text: 'Somático: controla músculos estriados y movimientos voluntarios', correct: true },
+        { text: 'Somático: transmite información sensitiva consciente al SNC', correct: true },
+        { text: 'Autónomo: regula funciones involuntarias (PA, FC, digestión, temperatura)', correct: true },
+        { text: 'Autónomo: siempre es consciente y voluntario', correct: false }
+      ],
+      tutor: 'Relacioná somático con lo voluntario y autónomo con lo involuntario.',
+      explanation: 'El sistema somático controla movimientos voluntarios y el autónomo regula funciones automáticas del organismo.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Simpático / Parasimpático',
+      title: 'Sistema Simpático y Parasimpático',
+      instruction: 'Marca en verde las acciones correctas.',
+      items: [
+        { text: 'Simpático: aumenta la presión arterial y la frecuencia cardíaca', color: 'green' },
+        { text: 'Parasimpático: disminuye la frecuencia cardíaca y favorece la digestión', color: 'green' },
+        { text: 'Ambos sistemas suelen tener efectos opuestos sobre un mismo órgano', color: 'green' },
+        { text: 'Solo el simpático participa en la respuesta al estrés', color: 'red' }
+      ],
+      tutor: 'Usá la idea de “acelerador” (simpático) y “freno” (parasimpático).',
+      explanation: 'Simpático y parasimpático actúan de forma complementaria para adaptar el organismo a distintas situaciones.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Piel',
+      title: 'Sistema Tegumentario',
+      instruction: 'Selecciona las funciones de la piel.',
+      items: [
+        { text: 'Protección frente a agresiones externas', correct: true },
+        { text: 'Regulación de la temperatura corporal', correct: true },
+        { text: 'Percepción sensorial (tacto, dolor, temperatura)', correct: true },
+        { text: 'Producción exclusiva de hormonas sexuales', correct: false }
+      ],
+      tutor: 'No olvides la importancia de la piel del adulto mayor y el riesgo de lesiones.',
+      explanation: 'La piel es un órgano que protege, regula la temperatura, permite la sensibilidad y refleja el estado general de salud.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Quemaduras',
+      title: 'Quemaduras y Riesgo Cutáneo',
+      instruction: 'Marca en verde afirmaciones correctas.',
+      items: [
+        { text: 'Las quemaduras extensas pueden comprometer la vida', color: 'green' },
+        { text: 'La piel del adulto mayor es más frágil y se lesiona con facilidad', color: 'green' },
+        { text: 'Las quemaduras solo afectan la piel, nunca otros sistemas', color: 'red' },
+        { text: 'Es clave prevenir y detectar precozmente lesiones por presión', color: 'green' }
+      ],
+      tutor: 'Relacioná integridad de la piel con riesgo de infección y deshidratación.',
+      explanation: 'Las quemaduras y lesiones cutáneas graves alteran barrera protectora, equilibrio hidroelectrolítico y termorregulación.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Reproductor',
+      title: 'Sistema Reproductor',
+      instruction: 'Selecciona afirmaciones correctas sobre el sistema reproductor.',
+      items: [
+        { text: 'Incluye órganos reproductores masculinos y femeninos', correct: true },
+        { text: 'Cumple funciones de reproducción y mantenimiento de la especie', correct: true },
+        { text: 'Las hormonas sexuales influyen también en caracteres secundarios', correct: true },
+        { text: 'No guarda relación con las funciones de nutrición y relación', correct: false }
+      ],
+      tutor: 'Vinculá gametos, hormonas sexuales y funciones reproductivas.',
+      explanation: 'El sistema reproductor produce células sexuales, hormonas y permite la continuidad del género humano.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Neurona',
+      title: 'Neurona y Sinapsis',
+      instruction: 'Marca en verde las características correctas.',
+      items: [
+        { text: 'La neurona es la unidad básica del sistema nervioso', color: 'green' },
+        { text: 'Se especializa en generar y conducir impulsos nerviosos', color: 'green' },
+        { text: 'Posee cuerpo celular, dendritas y axón', color: 'green' },
+        { text: 'Se regenera fácilmente igual que otras células', color: 'red' }
+      ],
+      tutor: 'La sinapsis permite la comunicación entre neuronas y con otros tejidos.',
+      explanation: 'Las neuronas forman redes que procesan y transmiten información a través de sinapsis químicas y eléctricas.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Encéfalo',
+      title: 'Partes del Encéfalo',
+      instruction: 'Selecciona las estructuras que forman parte del encéfalo.',
+      items: [
+        { text: 'Cerebro', correct: true },
+        { text: 'Cerebelo', correct: true },
+        { text: 'Tronco encefálico (mesencéfalo, puente, bulbo)', correct: true },
+        { text: 'Médula espinal lumbar', correct: false }
+      ],
+      tutor: 'Cada estructura tiene funciones motoras, sensitivas o de integración específicas.',
+      explanation: 'El encéfalo integra funciones superiores, coordinación motora, equilibrio y control de funciones vitales.'
+    }
+  ],
+
+  // ===================== ANÁLISIS CRÍTICO =====================
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Homeostasis',
+      title: 'Homeostasis y Sistemas',
+      instruction: 'Explica con tus palabras cómo colaboran los sistemas nervioso, tegumentario y reproductor para mantener la homeostasis.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('equilibr') ||
+          v.includes('homeostas') ||
+          v.includes('coordin') ||
+          v.includes('funcion')
+        );
+      },
+      tutor: 'Mencioná al menos dos sistemas y un ejemplo concreto.',
+      explanation: 'El sistema nervioso coordina respuestas, la piel ayuda a regular temperatura y el sistema reproductor asegura la continuidad de la especie dentro de un organismo equilibrado.'
+    },
+    {
+      type: 'checklist',
+      badge: 'SNC vs SNP',
+      title: 'Análisis SNC/SNP',
+      instruction: 'Selecciona enunciados correctos.',
+      items: [
+        { text: 'El SNC integra la información y genera respuestas', correct: true },
+        { text: 'El SNP solo transmite impulsos, no toma decisiones', correct: true },
+        { text: 'Lesiones de médula afectan la transmisión entre encéfalo y cuerpo', correct: true },
+        { text: 'Los nervios craneales pertenecen al SNC', correct: false }
+      ],
+      tutor: 'Pensá qué pasa si se interrumpe el “cable” entre encéfalo y órganos.',
+      explanation: 'El SNC es centro elaborador y el SNP vía de entrada y salida; ambos son indispensables para la función neurológica normal.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Somático / Autónomo',
+      title: 'Decisiones Automáticas',
+      instruction: 'Marca en verde qué funciones dependen principalmente del sistema nervioso autónomo.',
+      items: [
+        { text: 'Frecuencia cardíaca en reposo', color: 'green' },
+        { text: 'Movimiento voluntario del brazo', color: 'red' },
+        { text: 'Digestión y motilidad intestinal', color: 'green' },
+        { text: 'Sudoración y control de la temperatura', color: 'green' }
+      ],
+      tutor: 'Separá lo voluntario (somático) de lo involuntario (autónomo).',
+      explanation: 'El sistema autónomo regula funciones internas sin control consciente, adaptando el medio interno a los cambios.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Mentales',
+      title: 'Enfermedades Mentales Frecuentes',
+      instruction: 'Selecciona trastornos mentales descritos en el módulo.',
+      items: [
+        { text: 'Trastorno depresivo mayor', correct: true },
+        { text: 'Trastorno de ansiedad', correct: true },
+        { text: 'Trastorno bipolar', correct: true },
+        { text: 'Esquizofrenia', correct: true }
+      ],
+      tutor: 'Cada uno tiene síntomas, causas y abordajes diferentes.',
+      explanation: 'Depresión, ansiedad, bipolaridad y esquizofrenia afectan ánimo, pensamiento, conducta y funcionalidad social.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Demencia / Alzheimer',
+      title: 'Demencia y Alzheimer',
+      instruction: 'Marca en verde afirmaciones correctas.',
+      items: [
+        { text: 'La demencia no es parte normal del envejecimiento', color: 'green' },
+        { text: 'El Alzheimer es una causa frecuente de demencia', color: 'green' },
+        { text: 'La pérdida de memoria reciente suele ser un síntoma temprano de Alzheimer', color: 'green' },
+        { text: 'Todas las personas mayores desarrollan Alzheimer', color: 'red' }
+      ],
+      tutor: 'Diferenciá envejecimiento normal de una enfermedad neurodegenerativa.',
+      explanation: 'La enfermedad de Alzheimer produce deterioro progresivo de memoria, lenguaje, orientación y funciones básicas.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Cuidador',
+      title: 'Impacto en el Cuidador',
+      instruction: 'Selecciona sentimientos frecuentes en el cuidador principal de un paciente con Alzheimer.',
+      items: [
+        { text: 'Tristeza y preocupación', correct: true },
+        { text: 'Soledad e irritabilidad', correct: true },
+        { text: 'Culpabilidad y agotamiento', correct: true },
+        { text: 'Total indiferencia frente a la situación', correct: false }
+      ],
+      tutor: 'El módulo detalla la sobrecarga física y emocional del cuidador.',
+      explanation: 'La carga prolongada de cuidados sin apoyo impacta en la salud física y mental del cuidador principal.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Piel riesgo',
+      title: 'Riesgo de Lesiones Cutáneas',
+      instruction: 'Marca en verde los factores que aumentan el riesgo de lesiones en la piel.',
+      items: [
+        { text: 'Inmovilidad prolongada en cama o silla', color: 'green' },
+        { text: 'Humedad por incontinencia o sudoración', color: 'green' },
+        { text: 'Edad avanzada y piel frágil', color: 'green' },
+        { text: 'Cambio postural frecuente y buen cuidado de la piel', color: 'red' }
+      ],
+      tutor: 'Un adulto mayor encamado y húmedo está en alto riesgo de úlceras por presión.',
+      explanation: 'Presión, fricción, humedad y fragilidad cutánea favorecen la aparición de úlceras y otras lesiones graves.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Reproductor análisis',
+      title: 'Análisis del Sistema Reproductor',
+      instruction: 'Selecciona afirmaciones coherentes con el módulo.',
+      items: [
+        { text: 'Las hormonas sexuales influyen en caracteres sexuales secundarios', correct: true },
+        { text: 'El aparato reproductor femenino incluye ovarios, trompas, útero y vagina', correct: true },
+        { text: 'El aparato reproductor masculino incluye testículos y conductos espermáticos', correct: true },
+        { text: 'El sistema reproductor no tiene relación con cambios emocionales', correct: false }
+      ],
+      tutor: 'Recordá el papel de las hormonas sexuales en el cuerpo.',
+      explanation: 'Los sistemas reproductores producen gametos y hormonas que influyen en la función sexual y características físicas.'
+    },
+    {
+      type: 'traffic',
+      badge: 'ACV',
+      title: 'Accidente Cerebrovascular',
+      instruction: 'Marca en verde las características correctas de un ACV.',
+      items: [
+        { text: 'Se debe a la interrupción del flujo sanguíneo a una parte del cerebro', color: 'green' },
+        { text: 'Las neuronas comienzan a morir en pocos minutos', color: 'green' },
+        { text: 'No provoca discapacidad si los síntomas duran más de 24 horas', color: 'red' },
+        { text: 'Puede causar discapacidad grave o muerte', color: 'green' }
+      ],
+      tutor: 'Pensá en “tiempo es cerebro”: cada minuto cuenta.',
+      explanation: 'El ACV genera daño cerebral agudo que puede dejar secuelas permanentes y comprometer la vida.'
+    },
+    {
+      type: 'text',
+      badge: 'Rol auxiliar',
+      title: 'Rol del Auxiliar',
+      instruction: 'Explica brevemente cuál es el rol del auxiliar ante pacientes con enfermedades mentales o neurológicas.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('cuidado') ||
+          v.includes('apoyo') ||
+          v.includes('observ') ||
+          v.includes('acompa')
+        );
+      },
+      tutor: 'Incluí observación, apoyo emocional y trabajo en equipo.',
+      explanation: 'El auxiliar colabora en la observación, cuidado básico, acompañamiento y comunicación con el equipo frente a cambios en conducta o estado neurológico.'
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Depresión',
+      title: 'Paciente con Depresión',
+      instruction: 'Un paciente refiere tristeza persistente, pérdida de interés y cambios en el sueño. ¿Qué observaciones harías y qué cuidados brindarías como auxiliar?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('escuchar') ||
+          v.includes('apoyo') ||
+          v.includes('obser') ||
+          v.includes('comunicar')
+        );
+      },
+      tutor: 'Considerá seguridad, apoyo emocional y reporte al equipo.',
+      explanation: 'La depresión mayor afecta el ánimo y el funcionamiento diario, por lo que se requieren observación, contención y coordinación con el equipo de salud.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Ansiedad',
+      title: 'Crisis de Ansiedad',
+      instruction: 'Marca en verde síntomas que pueden corresponder a un trastorno de ansiedad.',
+      items: [
+        { text: 'Inquietud, hipervigilancia, palpitaciones', color: 'green' },
+        { text: 'Sensación de muerte inminente', color: 'green' },
+        { text: 'Preocupación excesiva difícil de controlar', color: 'green' },
+        { text: 'Apatía constante sin preocupación', color: 'yellow' }
+      ],
+      tutor: 'El módulo describe síntomas físicos y cognitivos de ansiedad.',
+      explanation: 'La ansiedad patológica interfiere con las actividades diarias y precisa evaluación profesional.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Psicosis',
+      title: 'Paciente con Esquizofrenia',
+      instruction: 'Selecciona conductas adecuadas frente a un paciente con delirios o alucinaciones.',
+      items: [
+        { text: 'Escuchar sin discutir la vivencia, manteniendo calma', correct: true },
+        { text: 'Evitar confrontar directamente la idea delirante', correct: true },
+        { text: 'Garantizar un ambiente seguro para el paciente y otros', correct: true },
+        { text: 'Burlarse o minimizar lo que expresa', correct: false }
+      ],
+      tutor: 'Es clave el respeto, la seguridad y la comunicación al equipo.',
+      explanation: 'La esquizofrenia altera pensamiento y percepción; la actitud del auxiliar influye en la confianza y seguridad del paciente.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Demencia',
+      title: 'Desorientación en Demencia',
+      instruction: 'Marca en verde situaciones típicas en una persona con demencia.',
+      items: [
+        { text: 'Se pierde en un barrio que conoce', color: 'green' },
+        { text: 'Olvida conversaciones recientes', color: 'green' },
+        { text: 'Necesita ayuda para tareas que antes hacía solo', color: 'green' },
+        { text: 'Recuerda con detalle hechos muy antiguos pero no los de hoy', color: 'green' }
+      ],
+      tutor: 'Observá cómo se ve afectada la vida diaria.',
+      explanation: 'La demencia altera memoria, orientación y habilidades para la vida cotidiana en forma progresiva.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Cuidador',
+      title: 'Escenario: Cuidador Sobrecargado',
+      instruction: 'Selecciona signos de sobrecarga en el cuidador de un paciente con Alzheimer.',
+      items: [
+        { text: 'Tristeza y llanto frecuente', correct: true },
+        { text: 'Irritabilidad y sensación de no recibir ayuda', correct: true },
+        { text: 'Abandono de ocio y vida social', correct: true },
+        { text: 'Sensación de culpa constante', correct: true }
+      ],
+      tutor: 'El módulo dedica un apartado al cuidador principal.',
+      explanation: 'El cuidador principal puede desarrollar problemas de salud física y emocional que también necesitan atención.'
+    },
+    {
+      type: 'traffic',
+      badge: 'ACV agudo',
+      title: 'Sospecha de ACV',
+      instruction: 'Marca en verde signos de alarma de ACV en un paciente.',
+      items: [
+        { text: 'Desvío de la comisura bucal (asimetría facial)', color: 'green' },
+        { text: 'Debilidad o pérdida de fuerza en un brazo o pierna', color: 'green' },
+        { text: 'Dificultad repentina para hablar o comprender', color: 'green' },
+        { text: 'Dolor leve de rodilla al caminar', color: 'red' }
+      ],
+      tutor: 'Relacioná con la idea de detección rápida y derivación urgente.',
+      explanation: 'La identificación precoz de signos de ACV permite activar rápidamente la atención de emergencia.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Piel riesgo',
+      title: 'Paciente Encamado',
+      instruction: 'Selecciona factores que aumentan el riesgo de úlceras por presión en un paciente encamado.',
+      items: [
+        { text: 'Inmovilidad y presión prolongada sobre prominencias óseas', correct: true },
+        { text: 'Humedad constante por incontinencia', correct: true },
+        { text: 'Falta de cambios posturales frecuentes', correct: true },
+        { text: 'Piel limpia, seca y bien hidratada', correct: false }
+      ],
+      tutor: 'Ubicá talones, sacro y caderas como zonas de alto riesgo.',
+      explanation: 'La combinación de presión, fricción y humedad favorece la aparición de úlceras por presión.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Quemadura',
+      title: 'Escenario de Quemadura',
+      instruction: 'Marca en verde afirmaciones adecuadas sobre un paciente con quemaduras extensas.',
+      items: [
+        { text: 'Existe riesgo de infección y desequilibrio de líquidos', color: 'green' },
+        { text: 'La integridad de la piel está gravemente comprometida', color: 'green' },
+        { text: 'Sólo importa el dolor local, sin repercusión general', color: 'red' },
+        { text: 'Requiere vigilancia frecuente del estado general', color: 'green' }
+      ],
+      tutor: 'Las quemaduras severas afectan varios sistemas, no solo la piel.',
+      explanation: 'Las quemaduras profundas alteran la barrera cutánea, la termorregulación y la volemia, pudiendo comprometer la vida.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Reproductor caso',
+      title: 'Alteraciones Reproductivas',
+      instruction: 'Imaginá un paciente preocupado por cambios sexuales. ¿Qué acciones son adecuadas como auxiliar?',
+      items: [
+        { text: 'Escuchar con respeto y sin juicios', correct: true },
+        { text: 'Favorecer el diálogo con el equipo profesional', correct: true },
+        { text: 'Dar diagnósticos o tratamientos por cuenta propia', correct: false },
+        { text: 'Cuidar la confidencialidad de la información', correct: true }
+      ],
+      tutor: 'El módulo subraya el respeto a la intimidad y la comunicación.',
+      explanation: 'En temas reproductivos, el auxiliar apoya, contiene y canaliza las dudas hacia los profesionales responsables.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Conducta de riesgo',
+      title: 'Conductas de Riesgo Neurológico',
+      instruction: 'Marca en verde factores que aumentan el riesgo de ACV.',
+      items: [
+        { text: 'Hipertensión arterial no controlada', color: 'green' },
+        { text: 'Tabaquismo y colesterol elevado', color: 'green' },
+        { text: 'Diabetes mal controlada', color: 'green' },
+        { text: 'Estilo de vida activo, sin factores de riesgo', color: 'yellow' }
+      ],
+      tutor: 'Recordá los factores de riesgo médicos descritos en el módulo.',
+      explanation: 'Presión alta, tabaquismo, colesterol elevado y diabetes aumentan el riesgo de accidente cerebrovascular.'
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Neurológico básico',
+      title: 'Valoración Neurológica Básica',
+      instruction: 'Selecciona parámetros que podés observar como auxiliar.',
+      items: [
+        { text: 'Nivel de conciencia (alerta, somnoliento, confuso)', correct: true },
+        { text: 'Orientación en tiempo, espacio y persona', correct: true },
+        { text: 'Fuerza y movilidad de extremidades', correct: true },
+        { text: 'Interpretación de tomografías cerebrales', correct: false }
+      ],
+      tutor: 'Tu rol es observar cambios y comunicarlos al equipo.',
+      explanation: 'La observación continua del estado neurológico permite detectar signos tempranos de deterioro.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Comunicación',
+      title: 'Comunicación con Paciente con Demencia',
+      instruction: 'Marca en verde conductas adecuadas.',
+      items: [
+        { text: 'Hablar claro, despacio y con frases simples', color: 'green' },
+        { text: 'Mantener una rutina diaria lo más estable posible', color: 'green' },
+        { text: 'Reñir o corregir bruscamente cuando se equivoca', color: 'red' },
+        { text: 'Usar señales visuales o gestos para facilitar comprensión', color: 'green' }
+      ],
+      tutor: 'La forma de comunicarse puede reducir la ansiedad del paciente.',
+      explanation: 'Una comunicación sencilla y respetuosa mejora la cooperación y reduce la agitación en la demencia.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Piel práctica',
+      title: 'Cuidados de la Piel',
+      instruction: 'Selecciona prácticas correctas para proteger la piel.',
+      items: [
+        { text: 'Realizar higiene diaria y secado cuidadoso', correct: true },
+        { text: 'Vigilar enrojecimientos persistentes en prominencias óseas', correct: true },
+        { text: 'Cambiar posición regularmente en encamados', correct: true },
+        { text: 'Usar ropa áspera y ajustar vendajes con demasiada presión', correct: false }
+      ],
+      tutor: 'Prestá especial atención a la piel del adulto mayor.',
+      explanation: 'Los cuidados básicos de la piel previenen úlceras por presión y otras lesiones tegumentarias.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Inmovilidad',
+      title: 'Prevención de Lesiones por Presión',
+      instruction: 'Marca en verde intervenciones adecuadas.',
+      items: [
+        { text: 'Colocar almohadas para descargar talones y sacro', color: 'green' },
+        { text: 'Revisar la piel en cada cambio postural', color: 'green' },
+        { text: 'Dejar al paciente en la misma posición muchas horas', color: 'red' },
+        { text: 'Mantener la ropa de cama seca y sin arrugas', color: 'green' }
+      ],
+      tutor: 'Combinar cambios posturales, protección y vigilancia de la piel.',
+      explanation: 'La prevención de úlceras requiere aliviar presión, proteger prominencias óseas y controlar la humedad.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Entorno',
+      title: 'Entorno Seguro para Pacientes Neurológicos',
+      instruction: 'Selecciona medidas de seguridad adecuadas.',
+      items: [
+        { text: 'Retirar obstáculos y alfombras sueltas', correct: true },
+        { text: 'Garantizar buena iluminación', correct: true },
+        { text: 'Ajustar barandas de cama según indicación', correct: true },
+        { text: 'Dejar cables y muebles en zonas de paso', correct: false }
+      ],
+      tutor: 'Pensá en riesgo de caídas en pacientes con alteraciones motoras o cognitivas.',
+      explanation: 'Un entorno seguro reduce caídas y traumatismos en pacientes con trastornos neurológicos o demencia.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Apoyo emocional',
+      title: 'Apoyo en Trastornos Mentales',
+      instruction: 'Marca en verde intervenciones apropiadas del auxiliar.',
+      items: [
+        { text: 'Escuchar activamente sin juzgar', color: 'green' },
+        { text: 'Respetar tiempos y emociones del paciente', color: 'green' },
+        { text: 'Prometer curación o resultados que no dependen de vos', color: 'red' },
+        { text: 'Informar cambios importantes al equipo de salud', color: 'green' }
+      ],
+      tutor: 'La relación terapéutica se basa en respeto, empatía y comunicación.',
+      explanation: 'El acompañamiento disminuye el aislamiento y facilita la adherencia al tratamiento en trastornos mentales.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Educación',
+      title: 'Información a Familia y Cuidador',
+      instruction: 'Selecciona mensajes que podés reforzar como auxiliar.',
+      items: [
+        { text: 'Importancia del descanso y “respiros” para el cuidador', correct: true },
+        { text: 'Buscar apoyo en familiares, amigos y asociaciones', correct: true },
+        { text: 'Pedir ayuda profesional si aparecen síntomas de depresión', correct: true },
+        { text: 'Ocultar el desgaste para “no molestar a nadie”', correct: false }
+      ],
+      tutor: 'El módulo enfatiza cuidar también al cuidador.',
+      explanation: 'Educar al cuidador sobre autocuidado reduce riesgo de depresión, agotamiento y conflictos familiares.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Intimidad',
+      title: 'Respeto en Cuidados Reproductivos',
+      instruction: 'Marca en verde prácticas respetuosas del pudor e intimidad.',
+      items: [
+        { text: 'Cerrar cortinas o puertas durante los cuidados íntimos', color: 'green' },
+        { text: 'Explicar previamente qué cuidados se van a realizar', color: 'green' },
+        { text: 'Hacer comentarios sobre el cuerpo del paciente', color: 'red' },
+        { text: 'Usar sábanas o mantas para cubrir al paciente', color: 'green' }
+      ],
+      tutor: 'Los cuidados del aparato reproductor requieren máxima discreción.',
+      explanation: 'El respeto por la intimidad fortalece la confianza y protege la dignidad del paciente.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Signos de alarma',
+      title: 'Signos de Alarma Neurológica',
+      instruction: 'Selecciona signos ante los cuales se debe avisar de inmediato.',
+      items: [
+        { text: 'Pérdida brusca de fuerza o sensibilidad', correct: true },
+        { text: 'Alteración repentina del habla o la comprensión', correct: true },
+        { text: 'Convulsiones o pérdida de conciencia', correct: true },
+        { text: 'Sueño reparador nocturno sin otros síntomas', correct: false }
+      ],
+      tutor: 'Ligá estos signos con ACV y otras emergencias neurológicas.',
+      explanation: 'Los cambios neurológicos agudos requieren evaluación médica urgente para evitar daño permanente.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Registro',
+      title: 'Registro de Observaciones',
+      instruction: 'Marca en verde prácticas correctas de registro.',
+      items: [
+        { text: 'Registrar cambios de conducta, ánimo y orientación', color: 'green' },
+        { text: 'Anotar aspectos relevantes de la piel y el movimiento', color: 'green' },
+        { text: 'Escribir opiniones personales sin base observable', color: 'red' },
+        { text: 'Utilizar lenguaje claro, objetivo y con fecha y hora', color: 'green' }
+      ],
+      tutor: 'Un buen registro mejora la comunicación del equipo.',
+      explanation: 'Registrar observaciones objetivas permite seguir la evolución y ajustar el plan de cuidados.'
+    }
+  ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
